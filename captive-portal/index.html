@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="viewport" content="width=device-width"><title>WELCOME WiFi</title></head>
+<body style="text-align:center;font-family:Arial">
+<h2>WELCOME WiFi</h2>
+<p>Tap connect to continue</p>
+<button onclick="go()">Connect</button>
+<script>
+function go(){
+ const p=new URLSearchParams(window.location.search);
+ const mac=p.get("mac")||"";
+ window.location.href="https://portal.yourdomain.com/index.html?mac="+mac;
+}
+</script>
+</body></html>

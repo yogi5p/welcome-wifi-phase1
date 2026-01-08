@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="styles.css"></head>
+<body>
+<h2>Connect to Internet</h2>
+<form method="POST" action="https://api.yourdomain.com/voucher/redeem">
+<input name="code" placeholder="Voucher Code" required>
+<input type="hidden" name="mac" id="mac">
+<button>Connect with Code</button>
+</form>
+<hr>
+<button onclick="buy()">Buy Internet</button>
+<script>
+const p=new URLSearchParams(window.location.search);
+document.getElementById("mac").value=p.get("mac");
+async function buy(){
+ const r=await fetch("https://api.yourdomain.com/payment/checkout",{
+  method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({mac:p.get("mac"),product_id:1})
+ });
+ const j=await r.json();
+ window.location.href=j.checkout_url;
+}
+</script>
+</body></html>
